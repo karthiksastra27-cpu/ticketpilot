@@ -1,0 +1,3 @@
+Login failures after a password reset must be escalated to a human agent.
+
+Suspected account takeover, such as a changed email address or unknown orders, is urgent and must be escalated immediately. Never change account details on the strength of a ticket alone.

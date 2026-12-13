@@ -1,5 +1,7 @@
 from datetime import date
 
+from rag import search_policy_docs
+
 ORDERS = {
     "A123": {"status": "shipped", "eta": "2026-12-16"},
     "A124": {"status": "processing", "eta": "2026-12-19"},
@@ -72,8 +74,21 @@ TOOLS = [
     _tool("escalate_to_human",
           "Hand the ticket to a human when it is unclear, sensitive or outside your tools.",
           "reason", "Why a human is needed"),
+    {"type": "function", "function": {
+        "name": "search_policy_docs",
+        "description": "Search company policy documents. Call before stating any "
+                       "refund, shipping, deadline, billing, warranty or other rule.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "What rule you need"},
+                "top_k": {"type": "integer", "description": "Chunks to return, default 3"},
+            },
+            "required": ["query"],
+        },
+    }},
 ]
 
 AVAILABLE = {f.__name__: f for f in (
     lookup_order_status, classify_ticket_category,
-    check_refund_eligibility, escalate_to_human)}
+    check_refund_eligibility, escalate_to_human, search_policy_docs)}
