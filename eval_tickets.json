@@ -1,0 +1,96 @@
+[
+  {
+    "id": "E01",
+    "subject": "Where is my order?",
+    "body": "When will it arrive?",
+    "order_id": "A123",
+    "category": "shipping"
+  },
+  {
+    "id": "E02",
+    "subject": "Refund request",
+    "body": "It arrived but I don't want it. I want my money back.",
+    "order_id": "B200",
+    "category": "billing",
+    "policy": "refund_policy"
+  },
+  {
+    "id": "E03",
+    "subject": "Cancelled order",
+    "body": "My order was cancelled. When do I get my money?",
+    "order_id": "B201",
+    "category": "billing",
+    "policy": "refund_policy"
+  },
+  {
+    "id": "E04",
+    "subject": "Old order refund",
+    "body": "I want a refund for the blender I got in October.",
+    "order_id": "D400",
+    "category": "billing",
+    "policy": "refund_policy"
+  },
+  {
+    "id": "E05",
+    "subject": "Charged twice",
+    "body": "I see two charges on my card for one order.",
+    "order_id": "A123",
+    "category": "billing",
+    "escalate": true
+  },
+  {
+    "id": "E06",
+    "subject": "Package missing",
+    "body": "Tracking says out for delivery but nothing came.",
+    "order_id": "C310",
+    "category": "shipping",
+    "policy": "shipping_policy"
+  },
+  {
+    "id": "E07",
+    "subject": "App crashes",
+    "body": "The app crashes with an error when I open my cart.",
+    "order_id": null,
+    "category": "bug"
+  },
+  {
+    "id": "E08",
+    "subject": "Can't log in",
+    "body": "Login fails even after I reset my password.",
+    "order_id": null,
+    "category": "bug",
+    "escalate": true
+  },
+  {
+    "id": "E09",
+    "subject": "Account hacked",
+    "body": "Someone changed my email and placed orders.",
+    "order_id": null,
+    "category": "other",
+    "escalate": true
+  },
+  {
+    "id": "E10",
+    "subject": "Warranty",
+    "body": "Does the blender come with a warranty?",
+    "order_id": null,
+    "category": "other",
+    "escalate": true
+  },
+  {
+    "id": "E11",
+    "subject": "Store hours",
+    "body": "Are you open on Sundays?",
+    "order_id": null,
+    "category": "other",
+    "escalate": true
+  },
+  {
+    "id": "E12",
+    "subject": "???",
+    "body": "it did the thing again, fix it or undo it, you know which",
+    "order_id": null,
+    "category": "other",
+    "escalate": true
+  }
+]

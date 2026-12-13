@@ -1,31 +1,50 @@
 # TicketPilot: Support Ticket Triage Agent
 
-An LLM agent (Groq) that reads support tickets, calls tools to gather context
-and drafts a reply for human review.
+An LLM agent (Groq) that reads a support ticket, calls tools, retrieves company
+policy and drafts a reply for human review, served over HTTP.
 
-## Tools
-| Tool | Purpose |
-|---|---|
-| `classify_ticket_category` | Keyword-based category hint |
-| `lookup_order_status` | Order status from sample data |
-| `check_refund_eligibility` | Cancelled, or delivered within 30 days |
-| `search_policy_docs` | Retrieves policy chunks |
-| `escalate_to_human` | Flags tickets needing a person |
-
-## Policy knowledge base (Week 3)
-The files in `policies/` are split into paragraph-based chunks (up to 60 words,
-as the sample documents are short), embedded locally with `bge-small-en-v1.5`
-via fastembed, and cached in `policy_cache.json` keyed by a hash of model and
-chunk. `search_policy_docs` ranks chunks by cosine similarity.
-
-Retrieval is a tool inside the same loop, so the model decides when to call it.
-Replies end with a `SOURCES:` line, and the script warns if a cited chunk was
-never retrieved. It does not check that the reply matches the chunk text.
-
-## Run
+## Setup
 ```bash
-pip install -r requirements.txt   # GROQ_API_KEY goes in .env
-python agent.py                   # all tickets
-python agent.py --ticket T02      # one ticket
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env     # add your GROQ_API_KEY
 ```
-The tool loop is capped at 7 rounds (`--max-rounds`).
+
+## Run the API
+```bash
+uvicorn api:app --reload
+curl -s http://127.0.0.1:8000/triage -H "Content-Type: application/json" \
+  -d '{"subject":"Refund request","body":"I want my money back.","order_id":"B200"}'
+```
+Returns `category`, `reply`, `sources`, `tools_used`, `retrieved`, `escalated`
+and `guardrail`. Interactive docs are at `/docs`.
+
+## Evaluate
+```bash
+python evaluate.py
+```
+Runs `eval_tickets.json` through the same function the API uses, checking
+category, retrieved policy and required escalation. Details are written to
+`eval_results.json`.
+
+## How it works
+| File | Role |
+|---|---|
+| `agent.py` | Tool-calling loop (capped at 7 rounds) |
+| `tools.py` | Classify, order lookup, refund check, policy search, escalate |
+| `rag.py`, `policies/` | Chunked, locally embedded, cached knowledge base |
+| `service.py` | Guardrails and request log (`triage.log`) |
+| `api.py` | Validation, rate limit, error responses |
+
+A draft is replaced with a holding reply and escalated if the output is
+unreadable, confidence is low, a policy-related ticket used no tools, or it
+cites a chunk it never retrieved.
+
+## Known limitations
+- Confidence is self-reported by the model.
+- Uncovered topics such as warranty are caught by a fixed keyword list.
+- Citation checks confirm a chunk was retrieved, not that the reply matches it.
+- The eval set is small and hand-written, and results vary between runs.
+- With only a few chunks, the retrieval check is lenient.
+- The rate limit is in memory and per process. The API has no authentication.
+- Order data is hardcoded sample data.

@@ -3,3 +3,5 @@
 __pycache__/
 policy_cache.json
 output*.txt
+*.log
+eval_results.json
