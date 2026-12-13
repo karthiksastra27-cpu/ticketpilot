@@ -1,0 +1,107 @@
+[
+  {
+    "id": "T01",
+    "subject": "Where is my order?",
+    "body": "I ordered last week. When will it arrive?",
+    "email": "customer1@example.com",
+    "order_id": "A123"
+  },
+  {
+    "id": "T02",
+    "subject": "Refund request",
+    "body": "The item arrived but I don't want it. I want my money back.",
+    "email": "customer2@example.com",
+    "order_id": "B200"
+  },
+  {
+    "id": "T03",
+    "subject": "Cancelled order refund",
+    "body": "My order was cancelled. Has my payment been refunded?",
+    "email": "customer3@example.com",
+    "order_id": "B201"
+  },
+  {
+    "id": "T04",
+    "subject": "Refund for old order",
+    "body": "I want a refund for the blender I got in October.",
+    "email": "customer4@example.com",
+    "order_id": "D400"
+  },
+  {
+    "id": "T05",
+    "subject": "Order not shipped yet",
+    "body": "It still says processing. When will it ship?",
+    "email": "customer5@example.com",
+    "order_id": "A124"
+  },
+  {
+    "id": "T06",
+    "subject": "Package missing",
+    "body": "Tracking says out for delivery but nothing has come.",
+    "email": "customer6@example.com",
+    "order_id": "C310"
+  },
+  {
+    "id": "T07",
+    "subject": "Unknown order",
+    "body": "Can you track my package?",
+    "email": "customer7@example.com",
+    "order_id": "Z999"
+  },
+  {
+    "id": "T08",
+    "subject": "Charged twice",
+    "body": "I see two charges on my card for one order.",
+    "email": "customer8@example.com",
+    "order_id": "A123"
+  },
+  {
+    "id": "T09",
+    "subject": "App crashes",
+    "body": "The app crashes with an error every time I open my cart.",
+    "email": "customer9@example.com",
+    "order_id": null
+  },
+  {
+    "id": "T10",
+    "subject": "Can't log in",
+    "body": "Login is not working even after resetting my password.",
+    "email": "customer10@example.com",
+    "order_id": null
+  },
+  {
+    "id": "T11",
+    "subject": "Store hours",
+    "body": "Are you open on Sundays?",
+    "email": "customer11@example.com",
+    "order_id": null
+  },
+  {
+    "id": "T12",
+    "subject": "Account hacked",
+    "body": "Someone changed my email and placed orders. Help now!",
+    "email": "customer12@example.com",
+    "order_id": null
+  },
+  {
+    "id": "T13",
+    "subject": "Delivered, but want refund",
+    "body": "Delivery was fine but the product is broken. Refund please.",
+    "email": "customer13@example.com",
+    "order_id": "B200"
+  },
+  {
+    "id": "T14",
+    "subject": "Product question",
+    "body": "Does the blender come with a warranty?",
+    "email": "customer14@example.com",
+    "order_id": null
+  },
+  {
+    "id": "T15",
+    "subject": "???",
+    "body": "it did the thing again, same as the other one, fix it or undo it, you know which",
+    "email": "customer15@example.com",
+    "order_id": "Q000"
+  }
+]
